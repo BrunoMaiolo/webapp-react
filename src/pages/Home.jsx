@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 function Home() {
   const [movies, setMovies] = useState([]);
@@ -27,7 +28,9 @@ function Home() {
       ) : (
         movies.map(movie => (
           <div key={movie.id}>
-            <h3>{movie.title}</h3>
+           <Link to={`/movies/${movie.id}`}>
+              <h3>{movie.title}</h3>
+            </Link>
           </div>
         ))
       )}
